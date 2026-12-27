@@ -15,7 +15,10 @@ function createCard(apartment) {
       </div>
       <p>${apartment.short}</p>
       <p class="card__facts">Gostiju: ${apartment.guests}, ${apartment.size} m², ${apartment.beds}</p>
-      <button class="card__button" type="button" data-details="${apartment.id}">Pogledaj detalje</button>
+      <div class="card__buttons">
+        <button class="button" type="button" data-book="${apartment.id}">Rezerviši</button>
+        <button class="card__button" type="button" data-details="${apartment.id}">Pogledaj detalje</button>
+      </div>
     </article>
   `;
 }
@@ -36,16 +39,22 @@ function openDetails(id) {
       <p>${apartment.description}</p>
       <ul class="details__list">${amenities}</ul>
       <p><strong>${apartment.price} € / noć</strong></p>
+      <button class="button" type="button" data-book="${apartment.id}">Rezerviši</button>
     </div>
   `;
   details.showModal();
 }
 
-// Klik na dugme u kartici
+// Klik na jedno od dva dugmeta u kartici
 cards.addEventListener("click", function (event) {
-  const button = event.target.closest("[data-details]");
-  if (button) {
-    openDetails(button.dataset.details);
+  const detailsButton = event.target.closest("[data-details]");
+  const bookButton = event.target.closest("[data-book]");
+
+  if (detailsButton) {
+    openDetails(detailsButton.dataset.details);
+  }
+  if (bookButton) {
+    openBooking(bookButton.dataset.book);
   }
 });
 
@@ -57,8 +66,14 @@ document.querySelector("#building").addEventListener("click", function (event) {
   }
 });
 
-// Zatvori na X ili na klik pored prozora
+// Zatvori na X ili na klik pored prozora, a "Rezerviši" otvara kalendar
 details.addEventListener("click", function (event) {
+  const bookButton = event.target.closest("[data-book]");
+
+  if (bookButton) {
+    details.close();
+    openBooking(bookButton.dataset.book);
+  }
   if (event.target === details || event.target.closest(".details__close")) {
     details.close();
   }

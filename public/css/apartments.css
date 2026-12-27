@@ -129,6 +129,18 @@
   filter: brightness(0.8);
 }
 
+/* Dva dugmeta jedno pored drugog */
+.card__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.card__button {
+  margin-top: 0;
+}
+
 /* TELEFON */
 @media (max-width: 800px) {
   .cards {

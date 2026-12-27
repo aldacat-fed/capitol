@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/building.css">
   <link rel="stylesheet" href="css/apartments.css">
+  <link rel="stylesheet" href="css/booking.css">
   <link rel="stylesheet" href="css/location.css">
   <link rel="stylesheet" href="css/info.css">
   <link rel="stylesheet" href="css/footer.css">
@@ -177,10 +178,45 @@
   <!-- PROZOR SA DETALJIMA (popunjava ga apartments.js) -->
   <dialog class="details" id="details"></dialog>
 
+  <!-- PROZOR ZA REZERVACIJU (popunjavaju ga calendar.js i booking.js) -->
+  <dialog class="booking" id="booking">
+    <div class="booking__header">
+      <h2 id="booking-title"></h2>
+      <button class="booking__close" id="booking-close" type="button" aria-label="Zatvori">×</button>
+    </div>
+
+    <div class="booking__body">
+      <div class="calendar">
+        <p id="calendar-hint" role="status"></p>
+
+        <div class="calendar__header">
+          <button type="button" id="prev-month" aria-label="Prethodni mjesec">‹</button>
+          <strong id="month-name"></strong>
+          <button type="button" id="next-month" aria-label="Sljedeći mjesec">›</button>
+        </div>
+
+        <div class="calendar__weekdays">
+          <span>pon</span><span>uto</span><span>sri</span><span>čet</span><span>pet</span><span>sub</span><span>ned</span>
+        </div>
+
+        <div class="calendar__days" id="calendar-days"></div>
+      </div>
+
+      <div class="booking__summary">
+        <label>Gosti
+          <select id="booking-guests"></select>
+        </label>
+        <div id="booking-price"></div>
+      </div>
+    </div>
+  </dialog>
+
   <script src="js/theme.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/dates.js"></script>
   <script src="js/building.js"></script>
   <script src="js/apartments.js"></script>
   <script src="js/search.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/booking.js"></script>
 </body>
-</html>

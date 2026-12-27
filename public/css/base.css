@@ -66,3 +66,11 @@ h2 {
   margin: 0 0 40px;
   color: var(--text-soft);
 }
+
+/* Da <button> izgleda isto kao link sa klasom .button */
+.button {
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

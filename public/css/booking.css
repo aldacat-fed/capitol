@@ -1,0 +1,172 @@
+/* PROZOR ZA REZERVACIJU */
+.booking {
+  width: min(860px, 94vw);
+  max-height: 92vh;
+  padding: 0;
+  overflow: auto;
+  background: var(--background);
+  border: 1px solid var(--gold);
+  color: var(--text);
+}
+
+.booking::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.booking__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--gold);
+}
+
+.booking__header h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.booking__close {
+  width: 46px;
+  height: 46px;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.booking__body {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: start;
+  gap: 32px;
+  padding: 24px;
+}
+
+/* DESNA STRANA: gosti i cijena */
+.booking__summary {
+  padding: 20px;
+  background: var(--beige);
+}
+
+.booking__summary label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.booking__summary select {
+  width: 100%;
+  height: 50px;
+  padding: 0 12px;
+  background: var(--background);
+  border: 1px solid var(--text-soft);
+  color: var(--text);
+  font: inherit;
+}
+
+.booking__total {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--text);
+  font-size: 20px;
+}
+
+/* KALENDAR */
+.calendar > p {
+  margin: 0 0 16px;
+  font-weight: 600;
+}
+
+.calendar__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.calendar__header strong {
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.calendar__header button {
+  width: 46px;
+  height: 46px;
+  background: none;
+  border: 1px solid var(--text-soft);
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.calendar__header button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.calendar__weekdays,
+.calendar__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);   /* 7 dana u sedmici */
+  text-align: center;
+}
+
+.calendar__weekdays {
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.calendar__days {
+  row-gap: 4px;
+}
+
+.calendar__days button {
+  height: 46px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.calendar__days button:hover {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+/* Prošli i zauzeti dani */
+.calendar__days button:disabled {
+  color: var(--text-soft);
+  opacity: 0.5;
+  outline: 0;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* Dani između dolaska i odlaska */
+.calendar__days .between {
+  background: var(--beige);
+}
+
+/* Dan dolaska i dan odlaska */
+.calendar__days button.selected {
+  background: var(--gold);
+  color: #1b1816;
+  opacity: 1;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* TELEFON */
+@media (max-width: 800px) {
+  .booking__body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+}
