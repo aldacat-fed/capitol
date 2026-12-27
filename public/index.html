@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capitol apartmani</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Marcellus&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/building.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="header__logo">
+        <img src="img/logo-mail.png" alt="Apartmani Capitol">
+      </a>
+
+      <nav class="header__nav">
+        <a href="#apartmani">Apartmani</a>
+        <a href="#lokacija">Lokacija</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <button class="header__theme" id="theme-button" type="button">Noć</button>
+      <a href="#apartmani" class="button">Rezerviši</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__sky" id="sky"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1>Capitol apartmani u srcu Bijelog Polja</h1>
+          <p>Izaberite datume i pogledajte u kojim prozorima gori svjetlo za vas.</p>
+        </div>
+        <div class="hero__building" id="building"></div>
+      </div>
+    </section>
+
+    <section class="search">
+      <div class="container">
+        <form class="search__form" id="search-form">
+          <label>Dolazak <input type="date" id="date-from" required></label>
+          <label>Odlazak <input type="date" id="date-to" required></label>
+          <label>Gosti
+            <select id="guests">
+              <option>1</option>
+              <option selected>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+            </select>
+          </label>
+          <button class="button" type="submit">Provjeri</button>
+        </form>
+        <p class="search__result" id="search-result" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/building.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

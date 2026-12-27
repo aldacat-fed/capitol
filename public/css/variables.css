@@ -1,0 +1,22 @@
+/* Sve boje sajta su ovdje. Mijenjaš ih samo na ovom mjestu. */
+
+/* DAN */
+:root {
+  --background: #ffffff;
+  --beige: #eadfce;
+  --text: #1f1b18;
+  --text-soft: #665c52;
+  --black: #1b1816;
+  --gold: #dcae5a;
+
+  --font-title: "Marcellus", Georgia, serif;
+  --font-text: "Figtree", Arial, sans-serif;
+}
+
+/* NOĆ: mijenjamo samo boje koje su drugačije */
+:root[data-theme="dark"] {
+  --background: #121110;
+  --beige: #2a2521;
+  --text: #f6eee1;
+  --text-soft: #c4b7a5;
+}

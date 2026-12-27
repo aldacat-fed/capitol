@@ -1,0 +1,82 @@
+/* Zgrada ima 4 grupe prozora. Svaka ima klasu .unit
+   JavaScript im dodaje klasu .free (slobodno) ili .busy (zauzeto) */
+
+.building {
+  display: block;
+  width: 100%;
+}
+
+.unit {
+  cursor: pointer;
+}
+
+/* POČETNO STANJE: svjetlo ugašeno, roletne podignute */
+.inside,
+.halo,
+.lampglow {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.halo,
+.lampglow {
+  fill: url(#glow);
+}
+
+.shine {
+  opacity: 0.3;
+}
+
+.shutter {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: top;
+  transition: transform 0.7s;
+}
+
+/* NOĆ: svjetlo gori svuda */
+[data-theme="dark"] .inside {
+  opacity: 1;
+}
+
+[data-theme="dark"] .halo,
+[data-theme="dark"] .lampglow {
+  opacity: 0.6;
+}
+
+[data-theme="dark"] .shine {
+  opacity: 0;
+}
+
+/* SLOBODNO: upali svjetlo */
+.unit.free .glass {
+  fill: #ffe2a3;
+}
+
+.unit.free .inside,
+.unit.free .halo {
+  opacity: 1;
+}
+
+.unit.free .shine {
+  opacity: 0;
+}
+
+/* ZAUZETO: spusti roletne i ugasi sjaj */
+.unit.busy .shutter {
+  transform: scaleY(1);
+}
+
+.unit.busy .inside,
+.unit.busy .halo {
+  opacity: 0;
+}
+
+/* Ko je u telefonu isključio animacije, ne vidi ih */
+@media (prefers-reduced-motion: reduce) {
+  .inside,
+  .halo,
+  .shutter {
+    transition: none;
+  }
+}
