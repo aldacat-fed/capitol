@@ -22,6 +22,7 @@ searchForm.addEventListener("submit", function (event) {
   });
 
   updateLights(freeApartments);
+  updateCards(freeApartments);
 
   if (freeApartments.length === 0) {
     searchResult.textContent = "Za ove datume nema slobodnih apartmana.";

@@ -52,3 +52,17 @@ h1 {
 .button:hover {
   opacity: 0.85;
 }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;   /* da zaglavlje ne prekrije naslov */
+}
+
+h2 {
+  font-size: clamp(30px, 4vw, 46px);
+}
+
+.section__intro {
+  margin: 0 0 40px;
+  color: var(--text-soft);
+}

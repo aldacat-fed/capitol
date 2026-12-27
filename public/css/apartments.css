@@ -1,0 +1,137 @@
+/* KARTICE */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 32px;
+}
+
+.card__image {
+  position: relative;
+  overflow: hidden;
+}
+
+.card__image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 10 / 7;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.card:hover .card__image img {
+  transform: scale(1.04);
+}
+
+/* Natpis "Slobodno" ili "Nije dostupno" preko slike */
+.card__label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 6px 14px;
+  background: var(--gold);
+  color: #1b1816;
+  font-weight: 600;
+}
+
+.card.busy .card__label {
+  background: #1b1816;
+  color: #f6eee1;
+}
+
+.card__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.card__title h3 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.card p {
+  margin: 4px 0;
+}
+
+.card__facts {
+  color: var(--text-soft);
+}
+
+.card__button {
+  margin-top: 12px;
+  padding: 11px 20px;
+  background: none;
+  border: 1px solid var(--text);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card__button:hover {
+  background: var(--beige);
+}
+
+/* PROZOR SA DETALJIMA */
+.details {
+  width: min(760px, 94vw);
+  max-height: 90vh;
+  padding: 0;
+  overflow: auto;
+  background: var(--background);
+  border: 1px solid var(--gold);
+  color: var(--text);
+}
+
+.details::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.details img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.details__text {
+  padding: 24px;
+}
+
+.details__text h2 {
+  font-size: 34px;
+}
+
+.details__list {
+  columns: 2;
+  padding-left: 20px;
+}
+
+.details__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;   /* da bude ispred slike */
+  width: 46px;
+  height: 46px;
+  background: #1b1816;
+  border: 0;
+  color: #f6eee1;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* NOĆ: malo zatamni slike */
+[data-theme="dark"] .card__image img,
+[data-theme="dark"] .details img {
+  filter: brightness(0.8);
+}
+
+/* TELEFON */
+@media (max-width: 800px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
