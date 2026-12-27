@@ -1,0 +1,58 @@
+.info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+/* VELIKI BROJEVI */
+.info__numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin: 24px 0 0;
+}
+
+.info__numbers div {
+  display: flex;
+  flex-direction: column-reverse;   /* broj ide iznad teksta */
+  justify-content: flex-end;
+}
+
+.info__numbers dd {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.info__numbers dt {
+  color: var(--text-soft);
+}
+
+/* PITANJA: <details> se otvara i zatvara bez JavaScripta */
+.faq details {
+  border-top: 1px solid var(--gold);
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--gold);
+}
+
+.faq summary {
+  padding: 18px 0;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq p {
+  margin: 0;
+  padding-bottom: 20px;
+}
+
+/* TELEFON */
+@media (max-width: 800px) {
+  .info {
+    grid-template-columns: 1fr;
+  }
+}

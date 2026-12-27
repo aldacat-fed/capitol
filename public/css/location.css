@@ -1,0 +1,76 @@
+/* LOKACIJA: tekst lijevo, fotografija desno */
+.location {
+  padding: 80px 0;
+  background: var(--beige);
+}
+
+.location__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.location p {
+  max-width: 45ch;
+  margin: 0 0 24px;
+}
+
+.location__photo {
+  margin: 0;
+}
+
+.location__photo img {
+  display: block;
+  width: 100%;
+}
+
+.location__photo figcaption {
+  margin-top: 10px;
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+/* U OKOLINI: crna traka sa četiri mjesta */
+.nearby {
+  padding: 48px 0;
+  background: var(--black);
+  color: #f6eee1;
+}
+
+.nearby__inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.nearby h3 {
+  margin-bottom: 8px;
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.nearby p {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+  .nearby__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* TELEFON */
+@media (max-width: 800px) {
+  .location__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .nearby__inner {
+    grid-template-columns: 1fr;
+  }
+}

@@ -12,9 +12,13 @@
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/building.css">
   <link rel="stylesheet" href="css/apartments.css">
+  <link rel="stylesheet" href="css/location.css">
+  <link rel="stylesheet" href="css/info.css">
+  <link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
 
+  <!-- ZAGLAVLJE -->
   <header class="header">
     <div class="container header__inner">
       <a href="#" class="header__logo">
@@ -33,6 +37,7 @@
   </header>
 
   <main>
+    <!-- POČETNA SA ZGRADOM -->
     <section class="hero">
       <div class="hero__sky" id="sky"></div>
 
@@ -45,6 +50,7 @@
       </div>
     </section>
 
+    <!-- IZBOR DATUMA -->
     <section class="search">
       <div class="container">
         <form class="search__form" id="search-form">
@@ -65,13 +71,110 @@
       </div>
     </section>
 
+    <!-- KARTICE APARTMANA (popunjava ih apartments.js) -->
     <section class="container section" id="apartmani">
       <h2>Četiri apartmana, svaki sa svojim prozorom</h2>
       <p class="section__intro">Rezervišete direktno kod vlasnika, bez posrednika.</p>
       <div class="cards" id="cards"></div>
     </section>
+
+    <!-- LOKACIJA -->
+    <section class="location" id="lokacija">
+      <div class="container location__inner">
+        <div>
+          <h2>Izađete iz zgrade i u centru ste</h2>
+          <p>Capitol je preko puta tržnog centra Forum. Prodavnice i kafići su s druge strane ulice.</p>
+          <a class="button" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Tržni+centar+Forum+Bijelo+Polje">Otvori mapu</a>
+        </div>
+        <figure class="location__photo">
+          <img src="img/zgrada.jpg" alt="Zgrada Capitol, ulaz sa crvenim tepihom">
+          <figcaption>Tražite zlatni natpis iznad vrata.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- U OKOLINI -->
+    <section class="nearby">
+      <div class="container nearby__inner">
+        <div>
+          <h3>Rijeka Lim</h3>
+          <p>Teče kroz Bijelo Polje. Dobar razlog za šetnju prije doručka.</p>
+        </div>
+        <div>
+          <h3>Crkva Svetog Petra</h3>
+          <p>Za nju je pisano čuveno Miroslavljevo jevanđelje.</p>
+        </div>
+        <div>
+          <h3>Bjelasica</h3>
+          <p>Planina za skijanje zimi i šetnju oko jezera ljeti.</p>
+        </div>
+        <div>
+          <h3>Đalovića pećina</h3>
+          <p>Jedna od najvećih pećina u Crnoj Gori.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOBRO JE ZNATI I PITANJA -->
+    <section class="container section info" id="info">
+      <div>
+        <h2>Dobro je znati</h2>
+        <dl class="info__numbers">
+          <div>
+            <dt>dolazak od</dt>
+            <dd>14:00</dd>
+          </div>
+          <div>
+            <dt>odlazak do</dt>
+            <dd>11:00</dd>
+          </div>
+          <div>
+            <dt>dana prije dolaska otkazujete besplatno</dt>
+            <dd>3</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Kako dobijam potvrdu?</summary>
+          <p>Potvrda stiže na mejl čim je rezervacija potvrđena.</p>
+        </details>
+        <details>
+          <summary>Da li čuvate podatke moje kartice?</summary>
+          <p>Ne. Broj kartice unosite samo na zaštićenoj stranici platnog servisa.</p>
+        </details>
+        <details>
+          <summary>Mogu li da promijenim datume?</summary>
+          <p>Javite nam se sa brojem rezervacije. Ako je novi termin slobodan, prebacićemo vas.</p>
+        </details>
+        <details>
+          <summary>Stižem kasno. Je li to problem?</summary>
+          <p>Upišite vrijeme dolaska pri rezervaciji, pa ćemo se dogovoriti oko ključa.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
+  <!-- FOOTER I KONTAKT -->
+  <footer class="footer" id="kontakt">
+    <div class="container footer__inner">
+      <img class="footer__logo" src="img/logo.jpg" alt="Apartmani Capitol">
+      <div>
+        <h2>Kontakt</h2>
+        <p>Centar, preko puta tržnog centra Forum<br>84000 Bijelo Polje, Crna Gora</p>
+        <!-- Ovdje dolaze telefon i mejl kad ih klijent pošalje -->
+      </div>
+      <nav class="footer__nav">
+        <a href="#apartmani">Apartmani</a>
+        <a href="#lokacija">Lokacija</a>
+        <a href="#info">Dobro je znati</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- PROZOR SA DETALJIMA (popunjava ga apartments.js) -->
   <dialog class="details" id="details"></dialog>
 
   <script src="js/theme.js"></script>
